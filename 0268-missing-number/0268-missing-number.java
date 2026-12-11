@@ -1,14 +1,14 @@
+
+import java.util.Arrays;
 class Solution {
     public int missingNumber(int[] nums) {
-        int n=nums.length;
+        Arrays.sort(nums);
+        for (int i = 0; i < nums.length; i++) {
 
-        int expectedNumber=n*(n+1)/2;
-
-        int actual=0;
-        for(int num:nums){
-            actual +=num;
+            if (nums[i] != i) {
+                return i;
+            }
         }
-        return expectedNumber-actual;
-
+        return nums.length;
     }
-}
+    }
